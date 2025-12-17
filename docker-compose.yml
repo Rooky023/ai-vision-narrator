@@ -1,0 +1,51 @@
+version: '3.8'
+
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    ports:
+      - "3000:5173"
+    environment:
+      - VITE_API_URL=http://localhost:5000
+    volumes:
+      - ./client:/app/client
+      - ./shared:/app/shared
+    command: npm run dev
+    networks:
+      - vision-network
+    depends_on:
+      - backend
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_APP=app.py
+      - FLASK_ENV=development
+      - YOLO_MODEL=yolov8n.pt
+      - CONFIDENCE_THRESHOLD=0.5
+      - DEBUG=True
+    volumes:
+      - ./backend:/app
+      - yolo-cache:/root/.cache/ultralytics
+    networks:
+      - vision-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+volumes:
+  yolo-cache:
+    driver: local
+
+networks:
+  vision-network:
+    driver: bridge

@@ -1,0 +1,19 @@
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Copy package files
+COPY package.json pnpm-lock.yaml ./
+
+# Install dependencies
+RUN npm install -g pnpm@10.14.0 && pnpm install
+
+# Copy source code
+COPY . .
+
+# Build the app
+RUN pnpm run build
+
+# Start dev server
+EXPOSE 5173
+CMD ["pnpm", "run", "dev"]

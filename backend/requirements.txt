@@ -1,0 +1,27 @@
+# Vision Narrator Backend Requirements
+# Python 3.8+
+
+# Deep Learning
+torch>=2.0.0
+torchvision>=0.15.0
+
+# YOLOv8
+ultralytics>=8.0.0
+
+# Web Framework
+Flask>=2.3.0
+flask-cors>=4.0.0
+
+# Image Processing
+Pillow>=9.0.0
+
+# Numerical Computing
+numpy>=1.24.0
+
+# Environment Management
+python-dotenv>=1.0.0
+
+# Development (optional)
+# pytest>=7.0.0
+# black>=23.0.0
+# pylint>=2.17.0
